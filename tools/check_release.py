@@ -10,8 +10,8 @@ README = '''![CC meter architecture](assets/architecture.svg)
 
 ## Datasets
 
-- [Arcaea Chart List](https://github.com/TechnicalVessel/Arcaea-Chart-List)
-- [rainrzk ArcCreate](https://rainrzk.com/art/arccreate/)
+- https://github.com/TechnicalVessel/Arcaea-Chart-List
+- https://rainrzk.com/art/arccreate/
 '''
 FORBIDDEN_EXTENSIONS = {'.aff', '.arcpkg', '.npz', '.pt', '.sqlite', '.db', '.log'}
 

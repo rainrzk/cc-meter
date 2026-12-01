@@ -2,5 +2,5 @@
 
 ## Datasets
 
-- [Arcaea Chart List](https://github.com/TechnicalVessel/Arcaea-Chart-List)
-- [rainrzk ArcCreate](https://rainrzk.com/art/arccreate/)
+- https://github.com/TechnicalVessel/Arcaea-Chart-List
+- https://rainrzk.com/art/arccreate/
