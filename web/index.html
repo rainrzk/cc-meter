@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>CC meter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header><a href="./" aria-label="CC meter home">CC meter<span class="mark">·</span></a><select id="language" aria-label="Language"><option value="en">English</option><option value="zh">&#31616;&#20013;</option></select></header>
+    <section id="drop" class="upload" aria-label="Choose AFF">
+      <label class="button" for="file"><span id="choose-label">Choose AFF</span> <span aria-hidden="true">↗</span></label>
+      <input id="file" type="file" accept=".aff" aria-label="Choose an AFF file">
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="result" hidden aria-label="Prediction">
+      <div class="result-top">
+        <div class="chart-identity">
+          <div class="cover-controls">
+            <label class="cover-button" for="cover-file"><img id="cover-preview" alt="" hidden><span id="cover-label">Cover +</span></label>
+            <input id="cover-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" aria-label="Choose cover">
+            <button id="remove-cover" type="button" aria-label="Remove cover" hidden>×</button>
+          </div>
+          <input id="title" type="text" maxlength="200" autocomplete="off" aria-label="Song title" placeholder="Song title">
+        </div>
+        <label id="change-label" class="change" for="file">Change file ↗</label>
+      </div>
+      <div class="profile"><div id="radar" role="img" aria-label="Five-dimensional difficulty profile"></div><div class="summary"><div class="cc-label">CC</div><div id="cc"></div><dl id="axes"></dl></div></div>
+    </section>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>

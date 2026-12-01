@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "model": "cc-meter.onnx",
+  "sha256": "cb0bec4557eaeca1635ec8d0f93f196b4ffd360c862ff71cae0eb652ac104f85",
+  "axes": [
+    "Execution",
+    "Positioning",
+    "Coordination",
+    "Reading",
+    "Rhythm"
+  ],
+  "weights": [
+    0.20395275950431824,
+    0.14778703451156616,
+    0.2075626403093338,
+    0.1523233950138092,
+    0.16992367804050446
+  ],
+  "bias": 0.7028839588165283,
+  "input_version": "aff-events-v1",
+  "precision": "float32",
+  "parameters": 1101515
+}
