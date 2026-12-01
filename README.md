@@ -2,4 +2,4 @@
 
 ## Datasets
 
-- [Arcaea Chart List](https://github.com/TechnicalVessel/Arcaea-Chart-List)
+- https://github.com/TechnicalVessel/Arcaea-Chart-List
