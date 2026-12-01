@@ -6,6 +6,13 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', 'node_modules', 'dist', '__pycache__'}
 ALLOWED_ROOTS = {'cc_meter', 'web', 'assets', 'tests', 'tools', '.github'}
 ALLOWED_FILES = {'README.md', 'package.json', 'package-lock.json', 'pyproject.toml', '.gitignore'}
+README = '''![CC meter architecture](assets/architecture.svg)
+
+## Datasets
+
+- [Arcaea Chart List](https://github.com/TechnicalVessel/Arcaea-Chart-List)
+- [rainrzk ArcCreate](https://rainrzk.com/art/arccreate/)
+'''
 FORBIDDEN_EXTENSIONS = {'.aff', '.arcpkg', '.npz', '.pt', '.sqlite', '.db', '.log'}
 
 
@@ -24,7 +31,7 @@ def check():
             assert not re.search(r'[\u4e00-\u9fff]', text), f'Non-English source: {rel}'
             assert not re.search(r'gh[pousr]_[A-Za-z0-9]{20,}', text), f'Credential-like value: {rel}'
         checked += 1
-    assert (ROOT/'README.md').read_text().strip() == '![CC meter architecture](assets/architecture.svg)'
+    assert (ROOT/'README.md').read_text() == README, 'README must match the approved text exactly'
     print(f'Release boundary checked: {checked} files')
 
 
