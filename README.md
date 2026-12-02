@@ -28,9 +28,4 @@ Black-box
 
 ## Annotation Contributors
 
-- rzk
-- fff
-- lyrsta
-- ayrc
-- や
-- xxuurruuii
+rzk, fff, lyrsta, ayrc, や, xxuurruuii
