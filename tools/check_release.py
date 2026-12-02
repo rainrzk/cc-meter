@@ -37,12 +37,7 @@ Black-box
 
 ## Annotation Contributors
 
-- rzk
-- fff
-- lyrsta
-- ayrc
-- や
-- xxuurruuii
+rzk, fff, lyrsta, ayrc, や, xxuurruuii
 '''
 FORBIDDEN_EXTENSIONS = {'.aff', '.arcpkg', '.npz', '.pt', '.sqlite', '.db', '.log'}
 
