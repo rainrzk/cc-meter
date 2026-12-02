@@ -4,15 +4,45 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', 'node_modules', 'dist', '__pycache__'}
-ALLOWED_ROOTS = {'cc_meter', 'web', 'assets', 'tests', 'tools', '.github'}
+ALLOWED_ROOTS = {'cc_meter', 'web', 'assets', 'weights', 'tests', 'tools', '.github'}
 ALLOWED_FILES = {'README.md', 'package.json', 'package-lock.json', 'pyproject.toml', '.gitignore'}
 README = '''![CC meter architecture](assets/architecture.svg)
+
+## Weights
+
+[White-box](weights/whitebox.json) (44 parameters)
+
+| CC MAE | Chart comparison accuracy | Axis comparison accuracy |
+|---|---|---|
+| 0.50 | 66% | 71% |
+
+Black-box
+
+| CC MAE | Chart comparison accuracy | Axis comparison accuracy |
+|---|---|---|
+| | | |
 
 ## Datasets
 
 - https://github.com/HarumiEna/Arcaea-AFF
 - https://github.com/TechnicalVessel/Arcaea-Chart-List
 - https://rainrzk.com/art/arccreate/
+
+## Parser references
+
+- https://github.com/Arcaea-Infinity/ArcaeaChartRender
+- https://github.com/feightwywx/arcfutil
+- https://github.com/Arcthesia/ArcCreate/wiki/Timing-groups
+- https://github.com/Tempestissiman/ArcadeScenecontrol
+
+## Annotation Contributors
+
+- rzk
+- fff
+- lyrsta
+- ayrc
+- や
+- xxuurruuii
 '''
 FORBIDDEN_EXTENSIONS = {'.aff', '.arcpkg', '.npz', '.pt', '.sqlite', '.db', '.log'}
 
@@ -25,8 +55,8 @@ def check():
             continue
         assert rel.parts[0] in ALLOWED_ROOTS or str(rel) in ALLOWED_FILES, f'Unexpected release path: {rel}'
         assert path.suffix not in FORBIDDEN_EXTENSIONS, f'Private artifact type: {rel}'
-        assert path.suffix != '.onnx' or rel == Path('web/models/cc-meter.onnx'), 'Unexpected model file'
-        if path.suffix != '.onnx':
+        assert path.suffix != '.onnx', 'Unexpected model file'
+        if True:
             text = path.read_text()
             assert not re.search(r'/(?:Users)/[a-zA-Z0-9._-]+/', text), f'Local user path: {rel}'
             assert not re.search(r'[\u4e00-\u9fff]', text), f'Non-English source: {rel}'

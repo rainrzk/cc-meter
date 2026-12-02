@@ -1,5 +1,4 @@
-"""Read-only AFF parser for supported chart syntax.
-Syntax parsing is independent of feature coverage, labels and native-client import validation.
+"""Read-only AFF parser (official syntax plus the ArcCreate additions listed in the README references).
 
 Only allowlisted statements enter events. Unsupported lines are recorded in
 Document.skipped, without interpreting their payload or changing the source.
@@ -15,14 +14,14 @@ from pathlib import Path
 import re
 
 CURVES = ("none", "s", "b", "si", "so", "sisi", "siso", "sosi", "soso")
-KINDS = ("pad", "bos", "eos", "tap", "hold", "arc", "trace", "arctap")
-PAD, BOS, EOS, TAP, HOLD, ARC, TRACE, ARCTAP = range(8)
-# Values: relative start/end, x0, y0, x1, y1, width. None is never encoded as NaN.
-VALUE_DIM = 7
 SCENE_CONTROLS = {'hidegroup','trackhide','trackshow','trackdisplay','redline',
                   'arcahvdistort','arcahvdebris','enwidenlanes','enwidencamera'}
 CAMERA_EASINGS = {'l','s','qi','qo','reset'}
-STATEMENTS = frozenset({'tap', 'hold', 'arc', 'timing', 'camera', 'scenecontrol'})
+STATEMENTS = frozenset({'tap', 'hold', 'arc', 'flick', 'timing', 'camera', 'scenecontrol'})
+CONTROL_ALIASES = {'enwidenlane': 'enwidenlanes'}   # ArcadeZero spelling
+JUDGEMENTS = {'max','perfect','perfectearly','perfectlate','good','goodearly','goodlate','miss','missearly','misslate'}
+# ArcCreate group properties that only change how notes are drawn.
+VISUAL_PROPERTIES = {'noclip','noarccap','noconnection','light','conflict','ignoremirror','name','arcresolution'}
 INPUT_POLICY = 'supported-aff-statements-v2'
 
 
@@ -36,6 +35,13 @@ def property_values(properties):
             result[match[1]+'_raw'] = int(match[2])
         elif match := re.fullmatch(r'tracecol([0-9a-fA-F]{6})',prop):
             result['trace_color_rgb'] = [int(match[1][i:i+2],16) for i in (0,2,4)]
+        elif match := re.fullmatch(r'(anglex|angley|judgesizex|judgesizey|judgeoffsetx|judgeoffsety|judgeoffsetz)=([+-]?\d+(?:\.\d+)?)',prop.lower()):
+            # ArcCreate spelling. Angles written this way are kept apart from the native integer form.
+            result[match[1]+('_arccreate' if match[1].startswith('angle') else '')] = float(match[2])
+        elif (match := re.fullmatch(r'(\w+)=(\w+)',prop.lower())) and match[1] in JUDGEMENTS and match[2] in JUDGEMENTS:
+            result.setdefault('judgement_remap',{})[match[1]] = match[2]
+        elif prop.lower().split('=')[0] in VISUAL_PROPERTIES:
+            result.setdefault('visual_properties',[]).append(prop)
         else:
             # Unknown rendering/editor properties do not invalidate the group's
             # supported notes. The raw properties remain on Document.groups.
@@ -97,7 +103,7 @@ def parse_text(source: str, identity="chart") -> Document:
                             'statement': statement, 'reason': 'unsupported_statement'})
             continue
         control_match = re.match(r'^scenecontrol\s*\(\s*[^,]*,\s*([^,\s)]+)', s)
-        if control_match and control_match[1] not in SCENE_CONTROLS:
+        if control_match and CONTROL_ALIASES.get(control_match[1], control_match[1]) not in SCENE_CONTROLS:
             skipped.append({'line': line_no, 'raw': line, 'group': group,
                             'statement': 'scenecontrol', 'control': control_match[1],
                             'reason': 'unsupported_scenecontrol'})
@@ -117,6 +123,7 @@ def parse_text(source: str, identity="chart") -> Document:
             e["raw_args"] = a.copy()
             # Check the control name before reading values: extension payloads
             # can be arbitrary strings, arrays, expressions or extra arguments.
+            if typ == 'scenecontrol' and len(a) >= 2: a[1] = CONTROL_ALIASES.get(a[1], a[1])
             if typ == 'scenecontrol' and len(a) >= 2 and a[1] not in SCENE_CONTROLS:
                 skipped.append({'line': line_no, 'raw': line, 'group': group,
                                 'statement': typ, 'control': a[1],
@@ -167,6 +174,12 @@ def parse_text(source: str, identity="chart") -> Document:
                             warnings.append({"line": line_no, "code": "arctap_outside_carrier", "time": t, "distance_ms": min(abs(t-e["t"]),abs(t-e["end"])), "preserved": True})
                         e["arctaps"].append({"id": f"{eid}:at{j}", "t": t, "width": width,
                                              "width_explicit": len(parts) == 2})
+            elif typ == "flick":
+                if tail or len(a) != 5:
+                    raise ValueError("invalid flick")
+                e.update(t=int(a[0]), x=float(a[1]), y=float(a[2]), dx=float(a[3]), dy=float(a[4]))
+                if not all(math.isfinite(e[k]) for k in ("x", "y", "dx", "dy")):
+                    raise ValueError("nonfinite flick value")
             elif typ == "timing":
                 if len(a) != 3 or tail:
                     raise ValueError("invalid timing")
