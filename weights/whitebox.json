@@ -1,0 +1,56 @@
+{
+ "model": {
+  "min_dt": 0.07581995435927538,
+  "chord_window": 0.01,
+  "arc_grace": 0.05378967069294022,
+  "min_arc_time": 0.3,
+  "scroll_cap": 8.0,
+  "sv_cap": 1.9337518349845095,
+  "sv_gain": 10.0,
+  "entropy_gain": 10.0,
+  "first_dt": 0.7373292465763034,
+  "jack_gain": 0.7366973558210652,
+  "jack_width": 0.18886841540644217,
+  "chord_power": 1.0,
+  "burst_half_life": 0.15,
+  "stamina_half_life": 13.557440953233085,
+  "stamina_weight": 0.8646579794167697,
+  "decay": 0.8,
+  "boundary_gain": 0.0,
+  "turn_time": 0.6,
+  "sky_width": 0.5810672822590675,
+  "arc_speed_unit": 16.0,
+  "same_hand_hold": 1.0,
+  "sv_window": 0.7000315660438226,
+  "visibility_gain": 2.631887360208795,
+  "ratio_floor": 0.25653869344050095,
+  "rest_factor": 3.713883380727772,
+  "rest_cap": 1.1834645952232428,
+  "rhythm_rate": 4.0,
+  "interval_bin": 0.20425443831381912
+ },
+ "output": {
+  "exchange": {
+   "power": 3.103993317549164,
+   "positioning": 3.502840942066932,
+   "coordination": 2.4859088507589022,
+   "reading": 3.15909696689217,
+   "rhythm": 3.530586933034566
+  },
+  "load_unit": {
+   "power": 31.557210450627988,
+   "positioning": 18.389222986572374,
+   "coordination": 1.7834316532313677,
+   "reading": 16.793529565135945,
+   "rhythm": 9.734603220167655
+  },
+  "cc_weight": {
+   "power": 0.26260954886302895,
+   "positioning": 0.1,
+   "coordination": 0.21188392456187843,
+   "reading": 0.2733133360614337,
+   "rhythm": 0.15219319051365898
+  },
+  "peak_weight": 0.7107052369331778
+ }
+}

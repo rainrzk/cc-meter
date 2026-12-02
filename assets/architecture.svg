@@ -1,126 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
-<title id="title">CC meter — Architecture and Training</title><desc id="desc">Whole-chart AFF events feed a shared encoder and five independent axis heads. A nonnegative linear head combines the five outputs into CC. Observed relation graphs and CC labels supervise bounded cycles of joint training, axis-wise training and frozen-axis CC calibration.</desc><defs>
-<marker id="gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#6a7e96"/></marker>
-<marker id="purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#8d68b6"/></marker>
-<marker id="orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#be8a52"/></marker>
-</defs><g font-family="Arial, Helvetica, sans-serif">
-<rect x="0" y="0" width="1600" height="1200" rx="0" fill="#f8fafc" stroke="#f8fafc" stroke-width="1.6"/>
-<text x="55" y="68" text-anchor="start" font-size="38" font-weight="700" fill="#1e334e">CC meter</text>
-<text x="270" y="68" text-anchor="start" font-size="27" font-weight="500" fill="#506780">Architecture &amp; Training</text>
-<path d="M 1110 59 H 1158" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<text x="1175" y="66" text-anchor="start" font-size="18" font-weight="400" fill="#71839a">Forward</text>
-<path d="M 1325 59 H 1373" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<text x="1390" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#71839a">Supervision / gradients</text>
-<rect x="490" y="120" width="1055" height="510" rx="23" fill="#eff5fa" stroke="#dce7f1" stroke-width="1.6"/>
-<text x="517" y="153" text-anchor="start" font-size="17" font-weight="500" fill="#8195ab">Trainable network</text>
-<rect x="55" y="307" width="175" height="90" rx="15" fill="#fff" stroke="#d3dce7" stroke-width="1.6"/>
-<text x="142" y="360" text-anchor="middle" font-size="25" font-weight="600" fill="#25344b">AFF Dataset</text>
-<rect x="270" y="307" width="175" height="90" rx="15" fill="#fff" stroke="#d3dce7" stroke-width="1.6"/>
-<text x="357" y="346" text-anchor="middle" font-size="24" font-weight="600" fill="#25344b">AFF Parser</text>
-<text x="357" y="376" text-anchor="middle" font-size="18" font-weight="400" fill="#71839a">Whole-chart events</text>
-<path d="M 230 352 H 263" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 445 352 H 508" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<rect x="515" y="215" width="285" height="273" rx="18" fill="#ffffff" stroke="#b7d7df" stroke-width="1.6"/>
-<text x="657" y="253" text-anchor="middle" font-size="26" font-weight="600" fill="#2c7783">Shared Encoder</text>
-<rect x="539" y="280" width="237" height="43" rx="9" fill="#edf7f8" stroke="#d4e8ec" stroke-width="1.6"/>
-<text x="657" y="309" text-anchor="middle" font-size="21" font-weight="400" fill="#477c86">Embedding + LN</text>
-<rect x="539" y="338" width="237" height="43" rx="9" fill="#edf7f8" stroke="#d4e8ec" stroke-width="1.6"/>
-<text x="657" y="367" text-anchor="middle" font-size="21" font-weight="400" fill="#477c86">Cross-Attn × 1</text>
-<rect x="539" y="396" width="237" height="43" rx="9" fill="#edf7f8" stroke="#d4e8ec" stroke-width="1.6"/>
-<text x="657" y="425" text-anchor="middle" font-size="21" font-weight="400" fill="#477c86">Transformer × 4</text>
-<path d="M 657 323 V 332" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 657 381 V 390" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<text x="657" y="470" text-anchor="middle" font-size="17" font-weight="400" fill="#6b8d99">d = 128 · h = 4 · 64 latents</text>
-<text x="975" y="185" text-anchor="middle" font-size="25" font-weight="600" fill="#3b5b8e">Five Axis Heads</text>
-<path d="M 800 352 H 840" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 840 236 V 528" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="882" y="211" width="188" height="50" rx="11" fill="#fff" stroke="#c9d7eb" stroke-width="1.6"/>
-<text x="976" y="245" text-anchor="middle" font-size="23" font-weight="600" fill="#3b5b8e">Execution</text>
-<path d="M 840 236 H 875" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1070 236 H 1097" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<circle cx="1123" cy="236" r="23" fill="#e2edfb" stroke="#b7cae7" stroke-width="1.5"/>
-<text x="1123" y="244" text-anchor="middle" font-size="24" font-weight="400" fill="#3b5b8e">z₁</text>
-<path d="M 1146 236 H 1195" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="882" y="284" width="188" height="50" rx="11" fill="#fff" stroke="#c9d7eb" stroke-width="1.6"/>
-<text x="976" y="318" text-anchor="middle" font-size="23" font-weight="600" fill="#3b5b8e">Positioning</text>
-<path d="M 840 309 H 875" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1070 309 H 1097" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<circle cx="1123" cy="309" r="23" fill="#e2edfb" stroke="#b7cae7" stroke-width="1.5"/>
-<text x="1123" y="317" text-anchor="middle" font-size="24" font-weight="400" fill="#3b5b8e">z₂</text>
-<path d="M 1146 309 H 1195" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="882" y="357" width="188" height="50" rx="11" fill="#fff" stroke="#c9d7eb" stroke-width="1.6"/>
-<text x="976" y="391" text-anchor="middle" font-size="23" font-weight="600" fill="#3b5b8e">Coordination</text>
-<path d="M 840 382 H 875" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1070 382 H 1097" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<circle cx="1123" cy="382" r="23" fill="#e2edfb" stroke="#b7cae7" stroke-width="1.5"/>
-<text x="1123" y="390" text-anchor="middle" font-size="24" font-weight="400" fill="#3b5b8e">z₃</text>
-<path d="M 1146 382 H 1195" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="882" y="430" width="188" height="50" rx="11" fill="#fff" stroke="#c9d7eb" stroke-width="1.6"/>
-<text x="976" y="464" text-anchor="middle" font-size="23" font-weight="600" fill="#3b5b8e">Reading</text>
-<path d="M 840 455 H 875" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1070 455 H 1097" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<circle cx="1123" cy="455" r="23" fill="#e2edfb" stroke="#b7cae7" stroke-width="1.5"/>
-<text x="1123" y="463" text-anchor="middle" font-size="24" font-weight="400" fill="#3b5b8e">z₄</text>
-<path d="M 1146 455 H 1195" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="882" y="503" width="188" height="50" rx="11" fill="#fff" stroke="#c9d7eb" stroke-width="1.6"/>
-<text x="976" y="537" text-anchor="middle" font-size="23" font-weight="600" fill="#3b5b8e">Rhythm</text>
-<path d="M 840 528 H 875" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1070 528 H 1097" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<circle cx="1123" cy="528" r="23" fill="#e2edfb" stroke="#b7cae7" stroke-width="1.5"/>
-<text x="1123" y="536" text-anchor="middle" font-size="24" font-weight="400" fill="#3b5b8e">z₅</text>
-<path d="M 1146 528 H 1195" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1195 236 V 528" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1195 352 H 1227" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<text x="979" y="584" text-anchor="middle" font-size="18" font-weight="400" fill="#687f9e">Adapter → Attn → MLP</text>
-<text x="979" y="609" text-anchor="middle" font-size="16" font-weight="400" fill="#8798ac">Same design · Separate weights</text>
-<rect x="1235" y="280" width="285" height="145" rx="18" fill="#fff" stroke="#e3d6c1" stroke-width="1.6"/>
-<text x="1377" y="318" text-anchor="middle" font-size="26" font-weight="600" fill="#966f3d">CC Head</text>
-<text x="1377" y="364" text-anchor="middle" font-size="26" font-weight="400" fill="#7f5c30">CC = b + Σ wₖ zₖ</text>
-<text x="1377" y="400" text-anchor="middle" font-size="20" font-weight="400" fill="#a28a67">wₖ ≥ 0</text>
-<text x="55" y="710" text-anchor="start" font-size="23" font-weight="600" fill="#657d98">Training Supervision</text>
-<rect x="55" y="750" width="475" height="230" rx="18" fill="#fff" stroke="#dbcfea" stroke-width="1.6"/>
-<text x="80" y="792" text-anchor="start" font-size="26" font-weight="600" fill="#805aa8">Human Relation Graphs</text>
-<text x="80" y="843" text-anchor="start" font-size="18" font-weight="400" fill="#8c76a5">Within chart</text>
-<rect x="218" y="812" width="92" height="42" rx="10" fill="#f4eefc" stroke="#c4aedf" stroke-width="1.6"/>
-<text x="264" y="840" text-anchor="middle" font-size="20" font-weight="400" fill="#76539a">(i, p)</text>
-<rect x="405" y="812" width="92" height="42" rx="10" fill="#f4eefc" stroke="#c4aedf" stroke-width="1.6"/>
-<text x="451" y="840" text-anchor="middle" font-size="20" font-weight="400" fill="#76539a">(i, q)</text>
-<path d="M 316 833 H 398" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
-<text x="356" y="823" text-anchor="middle" font-size="18" font-weight="400" fill="#8d68b6">&gt; / ≈</text>
-<text x="80" y="911" text-anchor="start" font-size="18" font-weight="400" fill="#8c76a5">Across charts</text>
-<rect x="218" y="880" width="92" height="42" rx="10" fill="#f4eefc" stroke="#c4aedf" stroke-width="1.6"/>
-<text x="264" y="908" text-anchor="middle" font-size="20" font-weight="400" fill="#76539a">(i, k)</text>
-<rect x="405" y="880" width="92" height="42" rx="10" fill="#f4eefc" stroke="#c4aedf" stroke-width="1.6"/>
-<text x="451" y="908" text-anchor="middle" font-size="20" font-weight="400" fill="#76539a">(j, k)</text>
-<path d="M 316 901 H 398" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
-<text x="356" y="891" text-anchor="middle" font-size="18" font-weight="400" fill="#8d68b6">&gt; / ≈</text>
-<text x="292" y="959" text-anchor="middle" font-size="17" font-weight="400" fill="#9984ae">One graph per annotator</text>
-<rect x="610" y="810" width="230" height="125" rx="18" fill="#f8f3fe" stroke="#d8c9e8" stroke-width="1.6"/>
-<text x="725" y="858" text-anchor="middle" font-size="26" font-weight="600" fill="#805aa8">Graph Loss</text>
-<text x="725" y="900" text-anchor="middle" font-size="21" font-weight="400" fill="#9279ad">Ranking / Similarity</text>
-<path d="M 530 872 H 603" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<path d="M 1195 528 V 668 H 725 V 803" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<rect x="1320" y="750" width="220" height="83" rx="15" fill="#fff" stroke="#e5d7c0" stroke-width="1.6"/>
-<text x="1430" y="800" text-anchor="middle" font-size="25" font-weight="600" fill="#a27b46">CC Labels y</text>
-<rect x="1010" y="865" width="280" height="105" rx="18" fill="#fff8ed" stroke="#e5d7c0" stroke-width="1.6"/>
-<text x="1150" y="906" text-anchor="middle" font-size="26" font-weight="600" fill="#a27b46">CC Loss</text>
-<text x="1150" y="945" text-anchor="middle" font-size="25" font-weight="400" fill="#9b7a4d">½ (CC − y)²</text>
-<path d="M 1377 425 V 703 H 1150 V 858" fill="none" stroke="#be8a52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#orange)"/>
-<path d="M 1430 833 V 918 H 1297" fill="none" stroke="#be8a52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#orange)"/>
-<rect x="610" y="1050" width="290" height="102" rx="18" fill="#ebf2fa" stroke="#c6d7e9" stroke-width="1.6"/>
-<text x="755" y="1092" text-anchor="middle" font-size="23" font-weight="600" fill="#3c5d7b">Joint Training</text>
-<text x="755" y="1129" text-anchor="middle" font-size="17" font-weight="400" fill="#738ba2">All network weights</text>
-<rect x="930" y="1050" width="290" height="102" rx="18" fill="#ebf2fa" stroke="#c6d7e9" stroke-width="1.6"/>
-<text x="1075" y="1092" text-anchor="middle" font-size="23" font-weight="600" fill="#3c5d7b">Axis-wise Training</text>
-<text x="1075" y="1129" text-anchor="middle" font-size="17" font-weight="400" fill="#738ba2">One head at a time</text>
-<rect x="1250" y="1050" width="290" height="102" rx="18" fill="#ebf2fa" stroke="#c6d7e9" stroke-width="1.6"/>
-<text x="1395" y="1092" text-anchor="middle" font-size="23" font-weight="600" fill="#3c5d7b">CC Calibration</text>
-<text x="1395" y="1129" text-anchor="middle" font-size="17" font-weight="400" fill="#738ba2">Freeze five-axis network</text>
-<path d="M 900 1100 H 923" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<path d="M 1220 1100 H 1243" fill="none" stroke="#6a7e96" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
-<text x="1075" y="1185" text-anchor="middle" font-size="18" font-weight="400" fill="#738ba2">Repeat · Keep best checkpoint · Early stopping</text>
-<path d="M 725 935 V 1043" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-<text x="746" y="995" text-anchor="start" font-size="18" font-weight="400" fill="#8d68b6">× λ</text>
-<path d="M 1150 970 V 1018 H 790 V 1043" fill="none" stroke="#be8a52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#orange)"/>
-<path d="M 1540 1100 H 1575 V 145 H 1552" fill="none" stroke="#8d68b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#purple)"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 830" font-family="-apple-system,'Helvetica Neue',sans-serif" font-size="14">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker>
+</defs>
+<rect width="1580" height="830" fill="#fff"/>
+<g fill="#fff" stroke="#333" stroke-width="1.5">
+<rect x="12" y="40" width="108" height="630" rx="10"/>
+<rect x="150" y="60" width="180" height="240" rx="10"/>
+<rect x="370" y="40" width="1030" height="460" rx="10"/>
+<rect x="1430" y="40" width="130" height="460" rx="10"/>
+<rect x="900" y="570" width="300" height="80" rx="10"/>
+</g>
+<g fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4">
+<rect x="450" y="520" width="200" height="40" rx="10"/>
+<rect x="560" y="100" width="250" height="180" rx="10"/>
+</g>
+<g fill="#f3f5f4" stroke="#999">
+<rect x="24" y="135" width="84" height="30" rx="6"/>
+<rect x="24" y="583" width="84" height="30" rx="6"/>
+<rect x="24" y="613" width="84" height="30" rx="6"/>
+<rect x="165" y="95" width="150" height="30" rx="6"/>
+<rect x="165" y="145" width="150" height="30" rx="6"/>
+<rect x="165" y="195" width="150" height="30" rx="6"/>
+<rect x="165" y="245" width="150" height="30" rx="6"/>
+</g>
+<g fill="#eef3f8" stroke="#557" stroke-width="1.2">
+<rect x="390" y="160" width="120" height="60" rx="6"/>
+<rect x="575" y="140" width="220" height="40" rx="6"/>
+<rect x="575" y="215" width="220" height="40" rx="6"/>
+<rect x="860" y="160" width="120" height="60" rx="6"/>
+</g>
+<g fill="#eef6ee" stroke="#575" stroke-width="1.2">
+<rect x="1060" y="80" width="190" height="40" rx="6"/>
+<rect x="1060" y="140" width="190" height="40" rx="6"/>
+<rect x="1060" y="200" width="190" height="40" rx="6"/>
+<rect x="1060" y="260" width="190" height="40" rx="6"/>
+</g>
+<g fill="#f8f1e6" stroke="#775" stroke-width="1.2">
+<rect x="1060" y="370" width="190" height="40" rx="6"/>
+<rect x="1060" y="430" width="190" height="40" rx="6"/>
+<rect x="1290" y="430" width="80" height="40" rx="6"/>
+</g>
+<g fill="#fff" stroke="#333" stroke-width="1.5">
+<rect x="1448" y="260" width="94" height="40" rx="20"/>
+<rect x="1448" y="430" width="94" height="40" rx="20"/>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="66" y="62" font-weight="600">Dataset</text>
+<text x="66" y="155">AFF</text>
+<text x="66" y="603">CC y</text>
+<text x="66" y="633">Graph G</text>
+<text x="240" y="82" font-weight="600">Tokenizer</text>
+<text x="240" y="115">Parse</text>
+<text x="240" y="165">Filter</text>
+<text x="240" y="215">Tensorize</text>
+<text x="240" y="265">Select segments</text>
+<text x="885" y="62" font-weight="600">Model</text>
+<text x="1495" y="62" font-weight="600">Output</text>
+<text x="450" y="185" font-weight="600">Embedding</text>
+<text x="450" y="206" font-size="12">linear + lookup</text>
+<text x="685" y="124" font-weight="600">Segment encoder × 3</text>
+<text x="685" y="165" font-size="13">Norm → Attn (RoPE Δt) → Add</text>
+<text x="685" y="240" font-size="13">Norm → MLP → Add</text>
+<text x="920" y="185" font-weight="600">Read-out</text>
+<text x="920" y="206" font-size="12">attention pooling</text>
+<text x="1155" y="105">+ axis embedding</text>
+<text x="1155" y="165">Segment attn (RoPE t) × 1</text>
+<text x="1155" y="225">Per-axis MLP → softplus</text>
+<text x="1155" y="285">Sort, weight by λ^i</text>
+<text x="1155" y="395">Sum over segments</text>
+<text x="1155" y="455">Linear W → softplus</text>
+<text x="1330" y="455" font-weight="600">a · c</text>
+<text x="1495" y="285" font-weight="600">Axes a</text>
+<text x="1495" y="455" font-weight="600">CC</text>
+<text x="1050" y="603" font-weight="600">Supervised loss L</text>
+<text x="1050" y="628">gradients → weights</text>
+<text x="550" y="545" font-weight="600">Hyperparameter tuning</text>
+</g>
+<g fill="#555" font-size="12" text-anchor="middle">
+<text x="240" y="320">segments 5×12×N×F</text>
+<text x="535" y="180">N×d</text>
+<text x="835" y="180">N×d</text>
+<text x="1012" y="180">s: 5×12×d</text>
+<text x="1275" y="272">5</text>
+<text x="1175" y="424">h: d</text>
+<text x="1270" y="442">c: 5</text>
+</g>
+<g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M108 150H148"/>
+<path d="M240 125V143"/>
+<path d="M240 175V193"/>
+<path d="M240 225V243"/>
+<path d="M315 260H350V190H388"/>
+<path d="M510 190H558"/>
+<path d="M685 180V213"/>
+<path d="M810 190H858"/>
+<path d="M980 190H1035V100H1058"/>
+<path d="M1035 190V390H1058"/>
+<path d="M1155 120V138"/>
+<path d="M1155 180V198"/>
+<path d="M1155 240V258"/>
+<path d="M1250 280H1446"/>
+<path d="M1330 280V428"/>
+<path d="M1155 410V428"/>
+<path d="M1250 450H1288"/>
+<path d="M1370 450H1446"/>
+<path d="M108 598H898"/>
+<path d="M108 628H898"/>
+<path d="M1495 500V610H1202"/>
+</g>
+<g stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#b)">
+<path d="M1050 570V502"/>
+<path d="M550 520V502"/>
+</g>
+<g fill="#111" font-size="13.5">
+<text x="150" y="705">s<tspan baseline-shift="sub" font-size="10">kj</tspan> = ReadOut( Enc( Embed( x<tspan baseline-shift="sub" font-size="10">kj</tspan> ) ) )　　　k = 1…5 axes, j = 1…12 segments</text>
+<text x="150" y="733">p<tspan baseline-shift="sub" font-size="10">kj</tspan> = softplus( MLP<tspan baseline-shift="sub" font-size="10">k</tspan>( Attn( s<tspan baseline-shift="sub" font-size="10">kj</tspan> + e<tspan baseline-shift="sub" font-size="10">k</tspan> ) ) )　　a<tspan baseline-shift="sub" font-size="10">k</tspan> = Σ<tspan baseline-shift="sub" font-size="10">i</tspan> λ<tspan baseline-shift="super" font-size="10">i</tspan> p<tspan baseline-shift="sub" font-size="10">k(i)</tspan> / Σ<tspan baseline-shift="sub" font-size="10">i</tspan> λ<tspan baseline-shift="super" font-size="10">i</tspan></text>
+<text x="150" y="761">h = Σ<tspan baseline-shift="sub" font-size="10">k,j</tspan> s<tspan baseline-shift="sub" font-size="10">kj</tspan>　　c = softplus( W h )　　CC = aᵀ c</text>
+<text x="150" y="789">L = | CC − y | + Σ<tspan baseline-shift="sub" font-size="10">(u→v)∈G</tspan> softplus( −( a<tspan baseline-shift="sub" font-size="10">u</tspan> − a<tspan baseline-shift="sub" font-size="10">v</tspan> ) / τ )</text>
+<text x="150" y="815" fill="#555" font-size="12">a = (Power, Positioning, Coordination, Reading, Rhythm)　N events per segment　F event features　d = 128　4 heads　e axis embedding　p segment score　k(i) segment with the i-th highest score on axis k　λ trainable decay　τ scale</text>
+</g>
+</svg>
