@@ -4,17 +4,31 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', 'node_modules', 'dist', '__pycache__'}
-ALLOWED_ROOTS = {'cc_meter', 'web', 'assets', 'weights', 'tests', 'tools', '.github'}
+ALLOWED_ROOTS = {'cc_meter', 'web', 'assets', 'weights', 'tests', 'tools', 'data', '.github'}
 ALLOWED_FILES = {'README.md', 'package.json', 'package-lock.json', 'pyproject.toml', '.gitignore'}
 README = '''![CC meter architecture](assets/architecture.svg)
 
+## Problem
+
+Given [`data/train.txt`](data/train.txt), predict the CC and five axes of every chart in [`data/test.txt`](data/test.txt).
+
+Each file has three JSON lines: CC by chart id; axis comparisons inside each chart; chart comparisons on each axis. A comparison is `[a, b, votes, ">" | "="]`.
+
+Output, one line per test chart:
+
+```
+id cc power positioning coordination reading rhythm
+```
+
+Score: `python3 tools/score.py output.txt data/test.txt`.
+
 ## Weights
 
-[White-box](weights/whitebox.json) (44 parameters)
+[White-box](weights/whitebox.json) (16 parameters)
 
 | CC MAE | Chart comparison accuracy | Axis comparison accuracy |
 |---|---|---|
-| 0.50 | 66% | 71% |
+| 0.29 | 64% | 66% |
 
 Black-box
 
