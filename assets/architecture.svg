@@ -1,123 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 830" font-family="-apple-system,'Helvetica Neue',sans-serif" font-size="14">
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
-<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker>
-</defs>
-<rect width="1580" height="830" fill="#fff"/>
-<g fill="#fff" stroke="#333" stroke-width="1.5">
-<rect x="12" y="40" width="108" height="630" rx="10"/>
-<rect x="150" y="60" width="180" height="240" rx="10"/>
-<rect x="370" y="40" width="1030" height="460" rx="10"/>
-<rect x="1430" y="40" width="130" height="460" rx="10"/>
-<rect x="900" y="570" width="300" height="80" rx="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" role="img" aria-labelledby="title" font-family="Helvetica Neue,Arial,sans-serif" fill="#202020">
+<title id="title">CC meter pipeline</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#526783"/></marker></defs>
+<rect width="1600" height="960" fill="white"/>
+<g fill="white" stroke="#444" stroke-width="1.7"><rect x="150" y="40" width="310" height="880" rx="9"/><rect x="520" y="40" width="1040" height="880" rx="9"/></g>
+<g font-size="29" font-weight="600" text-anchor="middle"><text x="305" y="84">Tokenizer</text><text x="1040" y="84">Model</text></g>
+<g fill="#f6f8fa" stroke="#657083" stroke-width="1.4">
+<rect x="15" y="202" width="105" height="66" rx="6"/>
+<rect x="190" y="200" width="230" height="70" rx="6"/><rect x="190" y="340" width="230" height="70" rx="6"/><rect x="190" y="480" width="230" height="70" rx="6"/>
+<rect x="570" y="150" width="400" height="80" rx="6"/><rect x="1110" y="150" width="400" height="80" rx="6"/>
+<rect x="570" y="280" width="400" height="65" rx="6"/><rect x="1110" y="280" width="400" height="65" rx="6"/>
+<rect x="570" y="395" width="400" height="65" rx="6"/><rect x="1110" y="395" width="400" height="65" rx="6"/>
+<rect x="800" y="535" width="480" height="70" rx="6"/>
+<rect x="710" y="680" width="660" height="80" rx="6"/>
+<rect x="820" y="825" width="440" height="65" rx="6"/>
 </g>
-<g fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4">
-<rect x="450" y="520" width="200" height="40" rx="10"/>
-<rect x="560" y="100" width="250" height="180" rx="10"/>
+<g font-size="25" text-anchor="middle">
+<text x="67" y="244">AFF</text><text x="305" y="244">Parse</text><text x="305" y="384">Filter</text><text x="305" y="524">Select support</text>
+<text x="770" y="197">Low-difficulty whitebox</text><text x="1310" y="197">High-difficulty whitebox</text>
+<text x="770" y="322">L: Five dimensions</text><text x="1310" y="322">H: Five dimensions</text>
+<text x="770" y="437">cL = Σ wᵢ × Lᵢ</text><text x="1310" y="437">cH = Σ wᵢ × Hᵢ</text>
+<text x="1040" y="579">Weights from cL, cH at 10.0</text>
+<text x="1040" y="729">D = (1 − λ) × L + λ × H</text>
+<text x="1040" y="867">CC = Σ wᵢ × Dᵢ</text>
 </g>
-<g fill="#f3f5f4" stroke="#999">
-<rect x="24" y="135" width="84" height="30" rx="6"/>
-<rect x="24" y="583" width="84" height="30" rx="6"/>
-<rect x="24" y="613" width="84" height="30" rx="6"/>
-<rect x="165" y="95" width="150" height="30" rx="6"/>
-<rect x="165" y="145" width="150" height="30" rx="6"/>
-<rect x="165" y="195" width="150" height="30" rx="6"/>
-<rect x="165" y="245" width="150" height="30" rx="6"/>
-</g>
-<g fill="#eef3f8" stroke="#557" stroke-width="1.2">
-<rect x="390" y="160" width="120" height="60" rx="6"/>
-<rect x="575" y="140" width="220" height="40" rx="6"/>
-<rect x="575" y="215" width="220" height="40" rx="6"/>
-<rect x="860" y="160" width="120" height="60" rx="6"/>
-</g>
-<g fill="#eef6ee" stroke="#575" stroke-width="1.2">
-<rect x="1060" y="80" width="190" height="40" rx="6"/>
-<rect x="1060" y="140" width="190" height="40" rx="6"/>
-<rect x="1060" y="200" width="190" height="40" rx="6"/>
-<rect x="1060" y="260" width="190" height="40" rx="6"/>
-</g>
-<g fill="#f8f1e6" stroke="#775" stroke-width="1.2">
-<rect x="1060" y="370" width="190" height="40" rx="6"/>
-<rect x="1060" y="430" width="190" height="40" rx="6"/>
-<rect x="1290" y="430" width="80" height="40" rx="6"/>
-</g>
-<g fill="#fff" stroke="#333" stroke-width="1.5">
-<rect x="1448" y="260" width="94" height="40" rx="20"/>
-<rect x="1448" y="430" width="94" height="40" rx="20"/>
-</g>
-<g fill="#111" text-anchor="middle">
-<text x="66" y="62" font-weight="600">Dataset</text>
-<text x="66" y="155">AFF</text>
-<text x="66" y="603">CC y</text>
-<text x="66" y="633">Graph G</text>
-<text x="240" y="82" font-weight="600">Tokenizer</text>
-<text x="240" y="115">Parse</text>
-<text x="240" y="165">Filter</text>
-<text x="240" y="215">Tensorize</text>
-<text x="240" y="265">Select segments</text>
-<text x="885" y="62" font-weight="600">Model</text>
-<text x="1495" y="62" font-weight="600">Output</text>
-<text x="450" y="185" font-weight="600">Embedding</text>
-<text x="450" y="206" font-size="12">linear + lookup</text>
-<text x="685" y="124" font-weight="600">Segment encoder × 3</text>
-<text x="685" y="165" font-size="13">Norm → Attn (RoPE Δt) → Add</text>
-<text x="685" y="240" font-size="13">Norm → MLP → Add</text>
-<text x="920" y="185" font-weight="600">Read-out</text>
-<text x="920" y="206" font-size="12">attention pooling</text>
-<text x="1155" y="105">+ axis embedding</text>
-<text x="1155" y="165">Segment attn (RoPE t) × 1</text>
-<text x="1155" y="225">Per-axis MLP → softplus</text>
-<text x="1155" y="285">Sort, weight by λ^i</text>
-<text x="1155" y="395">Sum over segments</text>
-<text x="1155" y="455">Linear W → softplus</text>
-<text x="1330" y="455" font-weight="600">a · c</text>
-<text x="1495" y="285" font-weight="600">Axes a</text>
-<text x="1495" y="455" font-weight="600">CC</text>
-<text x="1050" y="603" font-weight="600">Supervised loss L</text>
-<text x="1050" y="628">gradients → weights</text>
-<text x="550" y="545" font-weight="600">Hyperparameter tuning</text>
-</g>
-<g fill="#555" font-size="12" text-anchor="middle">
-<text x="240" y="320">segments 5×12×N×F</text>
-<text x="535" y="180">N×d</text>
-<text x="835" y="180">N×d</text>
-<text x="1012" y="180">s: 5×12×d</text>
-<text x="1275" y="272">5</text>
-<text x="1175" y="424">h: d</text>
-<text x="1270" y="442">c: 5</text>
-</g>
-<g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#a)">
-<path d="M108 150H148"/>
-<path d="M240 125V143"/>
-<path d="M240 175V193"/>
-<path d="M240 225V243"/>
-<path d="M315 260H350V190H388"/>
-<path d="M510 190H558"/>
-<path d="M685 180V213"/>
-<path d="M810 190H858"/>
-<path d="M980 190H1035V100H1058"/>
-<path d="M1035 190V390H1058"/>
-<path d="M1155 120V138"/>
-<path d="M1155 180V198"/>
-<path d="M1155 240V258"/>
-<path d="M1250 280H1446"/>
-<path d="M1330 280V428"/>
-<path d="M1155 410V428"/>
-<path d="M1250 450H1288"/>
-<path d="M1370 450H1446"/>
-<path d="M108 598H898"/>
-<path d="M108 628H898"/>
-<path d="M1495 500V610H1202"/>
-</g>
-<g stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#b)">
-<path d="M1050 570V502"/>
-<path d="M550 520V502"/>
-</g>
-<g fill="#111" font-size="13.5">
-<text x="150" y="705">s<tspan baseline-shift="sub" font-size="10">kj</tspan> = ReadOut( Enc( Embed( x<tspan baseline-shift="sub" font-size="10">kj</tspan> ) ) )　　　k = 1…5 axes, j = 1…12 segments</text>
-<text x="150" y="733">p<tspan baseline-shift="sub" font-size="10">kj</tspan> = softplus( MLP<tspan baseline-shift="sub" font-size="10">k</tspan>( Attn( s<tspan baseline-shift="sub" font-size="10">kj</tspan> + e<tspan baseline-shift="sub" font-size="10">k</tspan> ) ) )　　a<tspan baseline-shift="sub" font-size="10">k</tspan> = Σ<tspan baseline-shift="sub" font-size="10">i</tspan> λ<tspan baseline-shift="super" font-size="10">i</tspan> p<tspan baseline-shift="sub" font-size="10">k(i)</tspan> / Σ<tspan baseline-shift="sub" font-size="10">i</tspan> λ<tspan baseline-shift="super" font-size="10">i</tspan></text>
-<text x="150" y="761">h = Σ<tspan baseline-shift="sub" font-size="10">k,j</tspan> s<tspan baseline-shift="sub" font-size="10">kj</tspan>　　c = softplus( W h )　　CC = aᵀ c</text>
-<text x="150" y="789">L = | CC − y | + Σ<tspan baseline-shift="sub" font-size="10">(u→v)∈G</tspan> softplus( −( a<tspan baseline-shift="sub" font-size="10">u</tspan> − a<tspan baseline-shift="sub" font-size="10">v</tspan> ) / τ )</text>
-<text x="150" y="815" fill="#555" font-size="12">a = (Power, Positioning, Coordination, Reading, Rhythm)　N events per segment　F event features　d = 128　4 heads　e axis embedding　p segment score　k(i) segment with the i-th highest score on axis k　λ trainable decay　τ scale</text>
+<g fill="none" stroke="#526783" stroke-width="2" marker-end="url(#arrow)">
+<path d="M120 235H190"/><path d="M305 270V340"/><path d="M305 410V480"/>
+<path d="M420 515H490V120H770V150"/><path d="M770 120H1310V150"/>
+<path d="M770 230V280"/><path d="M1310 230V280"/>
+<path d="M770 345V395"/><path d="M1310 345V395"/>
+<path d="M770 460V500H970V535"/><path d="M1310 460V500H1110V535"/>
+<path d="M570 312H545V720H710"/><path d="M1510 312H1535V720H1370"/>
+<path d="M1040 605V680"/>
+<path d="M1040 760V825"/>
 </g>
 </svg>

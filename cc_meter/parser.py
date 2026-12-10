@@ -1,4 +1,5 @@
-"""Read-only AFF parser (AFF syntax plus the ArcCreate additions listed in the README references).
+"""Read-only AFF parser covering the pinned 7.0 chart corpus.
+Syntax parsing is independent of feature coverage, labels and native-client import validation.
 
 Only allowlisted statements enter events. Unsupported lines are recorded in
 Document.skipped, without interpreting their payload or changing the source.
@@ -22,7 +23,7 @@ CONTROL_ALIASES = {'enwidenlane': 'enwidenlanes'}   # ArcadeZero spelling
 JUDGEMENTS = {'max','perfect','perfectearly','perfectlate','good','goodearly','goodlate','miss','missearly','misslate'}
 # ArcCreate group properties that only change how notes are drawn.
 VISUAL_PROPERTIES = {'noclip','noarccap','noconnection','light','conflict','ignoremirror','name','arcresolution'}
-INPUT_POLICY = 'supported-aff-statements-v2'
+INPUT_POLICY = 'typed-aff-judgment-times-v6'
 
 
 def property_values(properties):
@@ -58,6 +59,7 @@ class Document:
     errors: list
     warnings: list = field(default_factory=list)
     skipped: list = field(default_factory=list)
+    alignment: list = field(default_factory=list)
 
     def lossless_text(self):
         return self.source
@@ -145,16 +147,21 @@ def parse_text(source: str, identity="chart") -> Document:
                         warnings.append({"line": line_no, "code": "zero_duration_hold", "preserved": True})
             elif typ == "arc":
                 if len(a) not in (10, 11) or a[9] not in ("true", "false", "designant") or a[4] not in CURVES[1:]:
-                    raise ValueError("invalid arc")
+                    raise ValueError("invalid curve statement")
+                # The AFF arc statement writes two different things: an arc (skyline false), a long note that is
+                # held, and a trace (skyline true or designant), a line that is never played and only carries
+                # arctaps. They become different event types here, so nothing after the parser can mix them up.
+                if a[9] != "false": e["type"] = typ = "trace"
                 e.update(t=int(a[0]), end=int(a[1]), x0=float(a[2]), x1=float(a[3]),
                          curve=a[4], y0=float(a[5]), y1=float(a[6]), color=int(a[7]),
-                         sfx=a[8], trace=a[9] != "false", arc_kind=a[9], arctaps=[],
-                         arc_resolution=float(a[10]) if len(a) == 11 else 1.0,
-                         arc_resolution_explicit=len(a) == 11)
-                if not math.isfinite(e["arc_resolution"]) or e["arc_resolution"] <= 0:
-                    raise ValueError("invalid arc resolution")
-                if (e["end"] < e["t"] and not e["trace"]) or not all(math.isfinite(e[k]) for k in ("x0", "x1", "y0", "y1")):
-                    raise ValueError("invalid arc time/coordinates")
+                         sfx=a[8], arctaps=[],
+                         curve_resolution=float(a[10]) if len(a) == 11 else 1.0,
+                         curve_resolution_explicit=len(a) == 11)
+                if typ == "trace": e["trace_kind"] = a[9]          # 'true' or 'designant'
+                if not math.isfinite(e["curve_resolution"]) or e["curve_resolution"] <= 0:
+                    raise ValueError("invalid curve resolution")
+                if (e["end"] < e["t"] and typ == "arc") or not all(math.isfinite(e[k]) for k in ("x0", "x1", "y0", "y1")):
+                    raise ValueError("invalid curve time/coordinates")
                 if e["end"] < e["t"]:
                     warnings.append({"line": line_no, "code": "reversed_trace_interval", "preserved": True})
                 if tail:
@@ -212,13 +219,35 @@ def parse_text(source: str, identity="chart") -> Document:
             e.update(type="unparsed", error=str(exc))
             errors.append({"line": line_no, "message": str(exc)})
         events.append(e)
+        if e["type"] == "arc" and e["arctaps"]:            # arctaps written on an arc: the arc stays a long note and a
+            carrier = {k: v for k, v in e.items() if k != "arctaps"}   # trace of the same shape carries the arctaps
+            carrier.update(id=eid + ":carrier", type="trace", trace_kind="carrier", arctaps=e["arctaps"])
+            events.append(carrier)
+        if e["type"] == "arc":
+            del e["arctaps"]
     if not body or group:
         errors.append({"message": "missing separator/closing timinggroup"})
-    offset = int(header.get("AudioOffset", 0))
+    try:
+        offset = int(header.get("AudioOffset", 0))
+    except ValueError:
+        errors.append({"message": "invalid AudioOffset"})
+        offset = 0
+    doc = Document(source, header, groups, events, errors, warnings, skipped)
+    if not errors:
+        from .judgment_time import normalize_judgments
+        doc.alignment = normalize_judgments(doc)
     for e in events:
         if "t" in e: e["audio_t_ms"] = e["t"] + offset
         if "end" in e: e["audio_end_ms"] = e["end"] + offset
-    return Document(source, header, groups, events, errors, warnings, skipped)
+    return doc
+
+
+def require_valid(doc):
+    """Reject malformed supported syntax before filtering, tokenization or scoring."""
+    if doc.errors:
+        error = doc.errors[0]
+        raise ValueError(f"AFF line {error.get('line', '?')}: {error['message']}")
+    return doc
 
 
 def parse_file(path):

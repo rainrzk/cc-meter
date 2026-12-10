@@ -11,7 +11,7 @@
 </head>
 <body>
   <main>
-    <header><a href="./" aria-label="CC meter home">CC meter<span class="mark">·</span></a><select id="language" aria-label="Language"><option value="en">English</option><option value="zh">&#31616;&#20013;</option></select></header>
+    <header><a href="./" aria-label="CC meter home">CC meter<span class="mark">·</span></a></header>
     <section id="drop" class="upload" aria-label="Choose AFF">
       <label class="button" for="file"><span id="choose-label">Choose AFF</span> <span aria-hidden="true">↗</span></label>
       <input id="file" type="file" accept=".aff" aria-label="Choose an AFF file">
@@ -31,6 +31,7 @@
       </div>
       <div class="profile"><div id="radar" role="img" aria-label="Five-dimensional difficulty profile"></div><div class="summary"><div class="cc-label">CC</div><div id="cc"></div><dl id="axes"></dl></div></div>
     </section>
+    <footer><span id="model">Whitebox Model (35 parameters)</span> · <a href="https://github.com/rainrzk/cc-meter">Source</a></footer>
   </main>
   <script type="module" src="./main.mjs"></script>
 </body>
