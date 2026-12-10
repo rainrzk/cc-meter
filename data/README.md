@@ -13,8 +13,7 @@ with no tolerance. Both relations belong to the same graph and participate in
 weighted comparison accuracy. Conflicting relations remain separate weighted
 rows. No edge-origin fields or source-dependent weights exist in the dataset.
 
-The repository contains `train.txt`, `validation.txt`, `test.txt` and
-`benchmark.txt`. A comparison belongs to a split when both endpoints belong to
-it. Graph relations are materialized before the split files are written.
-`benchmark.txt` is the fixed 30-chart evaluation set used for the model results
-in the README. AFF chart files are obtained separately from the linked datasets.
+The dataset contains `train.txt` and `test.txt`. A comparison belongs to a split
+when both endpoints belong to it. Graph relations are materialized before the
+split files are written. The README reports results on `test.txt`. AFF chart
+files are obtained separately from the linked datasets.
