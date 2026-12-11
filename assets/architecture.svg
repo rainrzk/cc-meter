@@ -88,7 +88,7 @@
 <path d="M420 675H485V195H805V215" fill="none" stroke="#526783" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M805 195H1375V215" fill="none" stroke="#526783" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="840" y="920" width="510" height="75" rx="7" fill="#f6f8fa" stroke="#657083" stroke-width="1.5"/>
-<text x="1095.0" y="966.5" text-anchor="middle" font-size="25">Weights from cL and cH</text>
+<text x="1095.0" y="966.5" text-anchor="middle" font-size="25">Blend weights</text>
 <path d="M805 830V885H990V920" fill="none" stroke="#526783" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M1375 830V885H1200V920" fill="none" stroke="#526783" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="800" y="1040" width="590" height="65" rx="7" fill="#f6f8fa" stroke="#657083" stroke-width="1.5"/>
