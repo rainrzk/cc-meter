@@ -1,4 +1,4 @@
-![Whitebox Model architecture](assets/architecture.svg)
+![CC meter architecture](assets/architecture.svg)
 
 [Browser demo](https://rainrzk.github.io/cc-meter/)
 
